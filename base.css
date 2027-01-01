@@ -3,22 +3,24 @@
    ========================================================================== */
 
 :root {
-  /* Colour */
-  --bg: #f4f7fb;
-  --bg-alt: #ebf1f9;
+  /* Colour: warm ivory paper, green-black ink, emerald accent */
+  --bg: #f6f4ee;
+  --bg-alt: #eeebe1;
   --surface: #ffffff;
-  --border: #c6d4e6;
-  --border-soft: rgb(198 212 230 / 0.7);
-  --text: #0c1a2e;
-  --text-2: #3d5470;
-  --text-3: #5f7894;
-  --accent: #1a56db;
-  --accent-hover: #1547c0;
-  --accent-light: #ebf2ff;
-  --ring: rgb(26 86 219 / 0.35);
-  --navy: #0c1a2e;
-  --navy-deep: #081221;
-  --footer: #06162b;
+  --border: #d8d3c4;
+  --border-soft: rgb(216 211 196 / 0.75);
+  --text: #14211b;
+  --text-2: #3f4d46;
+  --text-3: #5d6a63;
+  --accent: #0b7a57;
+  --accent-hover: #086246;
+  --accent-light: #e1f0e8;
+  --accent-bright: #5fd3a4;
+  --spark: #d98a1f;
+  --ring: rgb(11 122 87 / 0.35);
+  --ink: #13221c;
+  --ink-deep: #0b1712;
+  --footer: #0a1913;
 
   /* Type */
   --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -30,14 +32,15 @@
   --r-lg: 1rem;
   --r-xl: 1.5rem;
   --r-card: 1.75rem;
-  --shadow-sm: 0 1px 2px rgb(12 26 46 / 0.08);
-  --shadow-md: 0 12px 30px rgb(12 26 46 / 0.08);
-  --shadow-lg: 0 24px 50px rgb(12 26 46 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(19 34 28 / 0.08);
+  --shadow-md: 0 12px 30px rgb(19 34 28 / 0.08);
+  --shadow-lg: 0 24px 50px rgb(19 34 28 / 0.12);
 
   /* Layout */
   --shell: 1320px;
   --gutter: clamp(1rem, 3.5vw, 2rem);
   --rail: 0.35rem;
+  --header-h: 64px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -53,6 +56,10 @@
   }
 }
 
+@media (min-width: 1280px) {
+  :root { --header-h: 76px; }
+}
+
 *,
 *::before,
 *::after {
@@ -63,7 +70,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.75rem;
 }
 
 body {
@@ -146,7 +153,7 @@ button {
   z-index: 100;
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
-  background: var(--navy);
+  background: var(--ink);
   color: #fff;
   font-weight: 600;
   transform: translateY(-200%);

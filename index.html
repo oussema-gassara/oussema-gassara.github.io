@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Oussema Gassara — Développeur full-stack, cloud et IA</title>
   <meta name="description" content="Portfolio d’Oussema Gassara, étudiant en génie logiciel à l’ISSAT Mateur : applications web full-stack en JavaScript, déploiement Docker, sécurité applicative, IoT et IA. En recherche d’un stage PFE à Tunis.">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta name="theme-color" content="#f6f4ee">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Oussema Gassara — Développeur full-stack, cloud et IA">
   <meta property="og:description" content="Applications web full-stack, déploiement Docker, sécurité applicative, IoT et IA. En recherche d’un stage PFE.">
@@ -61,11 +61,14 @@
 
 <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
 
-<header class="site-header">
-  <nav class="nav" id="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+<header class="site-header" id="site-header">
+  <nav class="nav shell" id="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
     <a class="brand" href="#top" aria-label="Oussema Gassara, retour en haut de page" data-i18n-attr="aria-label:nav.home">
-      <span class="avatar" aria-hidden="true">OG</span>
-      <span class="brand__name">Oussema Gassara</span>
+      <span class="brand__mark" aria-hidden="true">OG</span>
+      <span class="brand__text">
+        <span class="brand__name">Oussema Gassara</span>
+        <span class="brand__status"><span class="pulse" aria-hidden="true"></span><span data-i18n="nav.status">Disponible · stage PFE</span></span>
+      </span>
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
       <svg class="icon nav__toggle-open" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -74,19 +77,24 @@
     <div class="nav__menu" id="nav-menu">
       <div class="nav__menu-inner">
         <ul class="nav__links">
-          <li><a href="#work" data-spy="work" data-i18n="nav.work">Projets</a></li>
-          <li><a href="#skills" data-spy="skills" data-i18n="nav.skills">Compétences</a></li>
-          <li><a href="#process" data-spy="process" data-i18n="nav.process">Méthode</a></li>
-          <li><a href="#about" data-spy="about" data-i18n="nav.about">À propos</a></li>
+          <li><a href="#work" data-spy="work"><span class="nav__num" aria-hidden="true">01</span><span data-i18n="nav.work">Projets</span></a></li>
+          <li><a href="#skills" data-spy="skills"><span class="nav__num" aria-hidden="true">02</span><span data-i18n="nav.skills">Compétences</span></a></li>
+          <li><a href="#process" data-spy="process"><span class="nav__num" aria-hidden="true">03</span><span data-i18n="nav.process">Méthode</span></a></li>
+          <li><a href="#about" data-spy="about"><span class="nav__num" aria-hidden="true">04</span><span data-i18n="nav.about">À propos</span></a></li>
         </ul>
         <div class="nav__actions">
           <div class="lang" role="group" aria-label="Langue du site" data-i18n-attr="aria-label:lang.label">
             <button type="button" class="lang__btn" data-lang="fr" aria-pressed="true" aria-label="Français">FR</button>
+            <span class="lang__sep" aria-hidden="true">/</span>
             <button type="button" class="lang__btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
           </div>
+          <ul class="nav__social">
+            <li><a href="https://github.com/oussema-gassara" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          </ul>
           <a class="cta" href="#contact">
-            <span class="cta__label" data-i18n="nav.cta">Me contacter</span>
-            <span class="cta__dot" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+            <span data-i18n="nav.cta">Me contacter</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
           </a>
         </div>
       </div>
@@ -272,9 +280,9 @@
               <div class="stack-card__text">
                 <p class="meta stack-card__num">02</p>
                 <h3 data-i18n="skills.2.title">Cloud et DevOps</h3>
-                <p class="stack-card__desc" data-i18n="skills.2.text">Des applications conteneurisées avec Docker Compose et servies par Nginx sur Ubuntu, pour un déploiement reproductible.</p>
+                <p class="stack-card__desc" data-i18n="skills.2.text">Des applications conteneurisées avec Docker Compose et servies par Nginx sur Ubuntu pour un déploiement reproductible, et les fondamentaux des services cloud Azure.</p>
                 <ul class="chips" aria-label="Technologies" data-i18n-attr="aria-label:tech.label">
-                  <li>Docker</li><li>Docker Compose</li><li>Nginx</li><li>Ubuntu</li><li>VirtualBox</li><li>Git</li>
+                  <li>Docker</li><li>Docker Compose</li><li>Nginx</li><li>Ubuntu</li><li>Azure</li><li>VirtualBox</li><li>Git</li>
                 </ul>
               </div>
               <div class="stack-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-container"/></svg></div>
@@ -380,17 +388,19 @@
           <li><span class="logo" tabindex="0"><img src="assets/logos/nodejs.svg" width="36" height="36" loading="lazy" alt="Node.js"><span class="logo__tip" aria-hidden="true">Node.js</span></span></li>
           <li><span class="logo" tabindex="0"><img src="assets/logos/express.svg" width="36" height="36" loading="lazy" alt="Express"><span class="logo__tip" aria-hidden="true">Express</span></span></li>
           <li><span class="logo" tabindex="0"><img src="assets/logos/mysql.svg" width="36" height="36" loading="lazy" alt="MySQL"><span class="logo__tip" aria-hidden="true">MySQL</span></span></li>
-          <li><span class="logo" tabindex="0"><img src="assets/logos/docker.svg" width="36" height="36" loading="lazy" alt="Docker"><span class="logo__tip" aria-hidden="true">Docker</span></span></li>
-          <li><span class="logo" tabindex="0"><img src="assets/logos/ubuntu.svg" width="36" height="36" loading="lazy" alt="Ubuntu"><span class="logo__tip" aria-hidden="true">Ubuntu</span></span></li>
-          <li><span class="logo" tabindex="0"><img src="assets/logos/nginx.svg" width="36" height="36" loading="lazy" alt="Nginx"><span class="logo__tip" aria-hidden="true">Nginx</span></span></li>
           <li><span class="logo" tabindex="0"><img src="assets/logos/git.svg" width="36" height="36" loading="lazy" alt="Git"><span class="logo__tip" aria-hidden="true">Git</span></span></li>
+          <li><span class="logo" tabindex="0"><img src="assets/logos/docker.svg" width="36" height="36" loading="lazy" alt="Docker"><span class="logo__tip" aria-hidden="true">Docker</span></span></li>
+          <li><span class="logo" tabindex="0"><img src="assets/logos/nginx.svg" width="36" height="36" loading="lazy" alt="Nginx"><span class="logo__tip" aria-hidden="true">Nginx</span></span></li>
+          <li><span class="logo" tabindex="0"><img src="assets/logos/ubuntu.svg" width="36" height="36" loading="lazy" alt="Ubuntu"><span class="logo__tip" aria-hidden="true">Ubuntu</span></span></li>
+          <li><span class="logo" tabindex="0"><img src="assets/logos/azure.svg" width="36" height="36" loading="lazy" alt="Microsoft Azure"><span class="logo__tip" aria-hidden="true">Microsoft Azure</span></span></li>
           <li><span class="logo" tabindex="0"><img src="assets/logos/python.svg" width="36" height="36" loading="lazy" alt="Python"><span class="logo__tip" aria-hidden="true">Python</span></span></li>
+          <li><span class="logo" tabindex="0"><img src="assets/logos/flask.svg" width="36" height="36" loading="lazy" alt="Flask"><span class="logo__tip" aria-hidden="true">Flask</span></span></li>
           <li><span class="logo" tabindex="0"><img src="assets/logos/scikitlearn.svg" width="36" height="36" loading="lazy" alt="scikit-learn"><span class="logo__tip" aria-hidden="true">scikit-learn</span></span></li>
         </ul>
         <div class="notions reveal">
           <h3 class="meta" data-i18n="stack.notions">Notions</h3>
           <ul class="chips chips--sm">
-            <li>PostgreSQL</li><li>PL/SQL</li><li>CI/CD</li><li>Azure</li><li>AWS</li><li data-i18n="stack.cisco">Réseaux Cisco</li>
+            <li>PostgreSQL</li><li>PL/SQL</li><li>CI/CD</li><li>AWS</li><li data-i18n="stack.cisco">Réseaux Cisco</li>
           </ul>
         </div>
       </div>
@@ -450,7 +460,7 @@
 
           <div class="about__right">
             <div class="about__bio reveal">
-              <p data-i18n="about.p1">Je suis en troisième année de licence en sciences de l’informatique, parcours génie logiciel et systèmes d’information, à l’ISSAT Mateur. Je vis à Tunis.</p>
+              <p data-i18n="about.p1">Je suis en troisième année de licence en sciences de l’informatique, parcours génie logiciel et systèmes d’information, à l’ISSAT Mateur. Je vis à Tunis, en Tunisie.</p>
               <p data-i18n="about.p2">J’aime mener un projet jusqu’au bout&nbsp;: comprendre le besoin, développer l’interface et l’API, sécuriser les accès, puis conteneuriser l’ensemble pour qu’il démarre en une commande.</p>
               <p data-i18n="about.p3">Je cherche un stage de fin d’études en développement full-stack, cloud et DevOps, ou data et IA.</p>
             </div>
@@ -509,20 +519,31 @@
       <div class="shell contact__inner">
         <p class="meta contact__eyebrow reveal">Contact</p>
         <h2 class="reveal" id="contact-title" data-i18n="contact.title">Un stage PFE à proposer&nbsp;?</h2>
-        <p class="contact__lead reveal" data-i18n="contact.text">Je suis disponible pour un stage de fin d’études de janvier à mai 2027. Le plus simple est de m’écrire sur LinkedIn.</p>
+        <p class="contact__lead reveal" data-i18n="contact.text">Je suis disponible pour un stage de fin d’études de janvier à mai 2027. Le plus simple est de m’écrire sur WhatsApp ou sur LinkedIn.</p>
 
         <ul class="contact__cards">
-          <li class="contact-card reveal" data-contact="linkedin">
+          <li class="contact-card reveal" data-contact="whatsapp">
+            <div>
+              <h3>WhatsApp</h3>
+              <p data-i18n="contact.wa.text">Pour un échange rapide.</p>
+              <p class="contact-card__value">+216 92 058 885</p>
+            </div>
+            <a class="btn btn--accent btn--sm" href="https://wa.me/21692058885" target="_blank" rel="noopener noreferrer" data-contact-link>
+              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              <span data-i18n="contact.wa.btn">Écrire sur WhatsApp</span>
+            </a>
+          </li>
+          <li class="contact-card reveal" data-contact="linkedin" style="--d:80ms">
             <div>
               <h3>LinkedIn</h3>
               <p data-i18n="contact.li.text">Pour discuter d’une offre de stage ou d’un projet.</p>
             </div>
-            <a class="btn btn--accent btn--sm" href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn--primary btn--sm" href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
               <span data-i18n="contact.li.btn">Écrire sur LinkedIn</span>
             </a>
           </li>
-          <li class="contact-card reveal" data-contact="github" style="--d:80ms">
+          <li class="contact-card reveal" data-contact="github" style="--d:160ms">
             <div>
               <h3>GitHub</h3>
               <p data-i18n="contact.gh.text">Pour parcourir le code de mes projets.</p>
@@ -542,17 +563,11 @@
               <span data-i18n="contact.mail.btn">Envoyer un e-mail</span>
             </a>
           </li>
-          <li class="contact-card" data-contact="whatsapp" hidden>
-            <div>
-              <h3>WhatsApp</h3>
-              <p data-i18n="contact.wa.text">Pour un échange rapide.</p>
-            </div>
-            <a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer" data-contact-link>
-              <svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              <span data-i18n="contact.wa.btn">Écrire sur WhatsApp</span>
-            </a>
-          </li>
         </ul>
+        <p class="contact__place reveal">
+          <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span data-i18n="contact.place">Tunis, Tunisie</span>
+        </p>
       </div>
     </section>
   </main>
@@ -583,6 +598,7 @@
           <ul class="socials">
             <li><a href="https://github.com/oussema-gassara" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="https://wa.me/21692058885" target="_blank" rel="noopener noreferrer"><svg class="icon icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li>
           </ul>
         </div>
       </div>

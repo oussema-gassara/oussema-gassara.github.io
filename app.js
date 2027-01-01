@@ -3,14 +3,16 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     Contact details. Leave a value empty to keep it off the page.
-     whatsapp: international number, digits only (for example 21600000000).
+     Contact details. The WhatsApp, LinkedIn and GitHub links are also written
+     in index.html so they work without JavaScript; keep both in sync.
+     Leave email empty to keep the e-mail card off the page.
+     whatsapp: international number, digits only.
      ------------------------------------------------------------------------ */
   var CONTACT = {
     github: 'https://github.com/oussema-gassara',
     linkedin: 'https://www.linkedin.com/in/oussema-gassara-931952407/',
     email: '',
-    whatsapp: ''
+    whatsapp: '21692058885'
   };
 
   /* ------------------------------------------------------------------------
@@ -26,6 +28,7 @@
     'nav.process': 'Process',
     'nav.about': 'About',
     'nav.cta': 'Contact me',
+    'nav.status': 'Open to internships',
 
     'hero.eyebrow': 'Full-stack, cloud and AI · Seeking a final-year internship',
     'hero.title': 'I build, secure and deploy web applications.',
@@ -73,7 +76,7 @@
     'skills.1.title': 'Full-stack web development',
     'skills.1.text': 'React interfaces connected to Node.js and Express REST APIs and a MySQL database, all in JavaScript.',
     'skills.2.title': 'Cloud and DevOps',
-    'skills.2.text': 'Applications containerised with Docker Compose and served by Nginx on Ubuntu, for reproducible deployment.',
+    'skills.2.text': 'Applications containerised with Docker Compose and served by Nginx on Ubuntu for reproducible deployment, plus the fundamentals of Azure cloud services.',
     'skills.3.title': 'Application security',
     'skills.3.text': 'JWT authentication, bcrypt-hashed passwords, role-based access control and secrets kept out of the repository.',
     'skills.4.title': 'Data, AI and IoT',
@@ -113,7 +116,7 @@
     'about.path.2.tag': 'Ongoing',
     'about.path.3.title': 'Baccalaureate in experimental sciences',
     'about.path.3.tag': 'Diploma',
-    'about.p1': 'I am in the third year of a bachelor’s degree in computer science, on the software engineering and information systems track, at ISSAT Mateur. I live in Tunis.',
+    'about.p1': 'I am in the third year of a bachelor’s degree in computer science, on the software engineering and information systems track, at ISSAT Mateur. I live in Tunis, Tunisia.',
     'about.p2': 'I like taking a project all the way: understanding the need, building the interface and the API, securing access, then containerising everything so that it starts with one command.',
     'about.p3': 'I am looking for a final-year (PFE) internship in full-stack development, cloud and DevOps, or data and AI.',
     'about.langs': 'Languages',
@@ -129,7 +132,8 @@
     'certs.az.issuer': 'DataCamp · exam preparation',
 
     'contact.title': 'Have an internship to offer?',
-    'contact.text': 'I am available for a final-year internship from January to May 2027. The easiest way to reach me is on LinkedIn.',
+    'contact.text': 'I am available for a final-year internship from January to May 2027. The easiest way to reach me is on WhatsApp or LinkedIn.',
+    'contact.place': 'Tunis, Tunisia',
     'contact.li.text': 'To talk about an internship offer or a project.',
     'contact.li.btn': 'Message me on LinkedIn',
     'contact.gh.text': 'To browse the code behind my projects.',
@@ -283,6 +287,7 @@
   /* ------------------------------------------------------------------------
      Navigation: scrolled state, mobile menu, active section
      ------------------------------------------------------------------------ */
+  var header = $('.site-header');
   var nav = $('#nav');
   var navToggle = $('.nav__toggle');
   var spyLinks = $$('.nav__links a[data-spy]');
@@ -290,7 +295,7 @@
 
   function setMenu(open, focusToggle) {
     state.menuOpen = open;
-    nav.classList.toggle('is-open', open);
+    header.classList.toggle('is-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? UI[state.lang].menuClose : UI[state.lang].menuOpen);
     if (!open && focusToggle) navToggle.focus();
@@ -304,11 +309,13 @@
     if (e.key === 'Escape' && state.menuOpen) setMenu(false, true);
   });
   doc.addEventListener('click', function (e) {
-    if (state.menuOpen && !nav.contains(e.target)) setMenu(false);
+    if (state.menuOpen && !header.contains(e.target)) setMenu(false);
   });
 
   function updateNav() {
-    nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    header.classList.toggle('is-scrolled', window.scrollY > 40);
+    var scrollable = root.scrollHeight - window.innerHeight;
+    header.style.setProperty('--progress', scrollable > 0 ? clamp(window.scrollY / scrollable, 0, 1).toFixed(4) : '0');
     var line = window.innerHeight * 0.4;
     var current = -1;
     spySections.forEach(function (section, i) {
@@ -515,12 +522,10 @@
       }
       copyText = CONTACT.email;
     }
-    if (digits) {
-      var waCard = $('[data-contact="whatsapp"]');
-      if (waCard) {
-        waCard.hidden = false;
-        $('[data-contact-link]', waCard).setAttribute('href', 'https://wa.me/' + digits);
-      }
+    var waCard = $('[data-contact="whatsapp"]');
+    if (waCard) {
+      waCard.hidden = !digits;
+      if (digits) $('[data-contact-link]', waCard).setAttribute('href', 'https://wa.me/' + digits);
     }
   }
 
@@ -612,7 +617,7 @@
 
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', debounce(function () {
-    if (state.menuOpen && window.innerWidth >= 1024) setMenu(false);
+    if (state.menuOpen && window.innerWidth >= 1280) setMenu(false);
     buildMarquee();
     markScroller();
     update();

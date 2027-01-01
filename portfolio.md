@@ -3,18 +3,19 @@
 Étudiant en génie logiciel à l'ISSAT Mateur (Tunisie). Je construis, sécurise et déploie des applications web, et je cherche un stage PFE en développement full-stack, cloud et DevOps, ou data et IA.
 
 - Disponibilité : stage de fin d'études, de janvier à mai 2027
-- Localisation : Tunis, Tunisie
+- Adresse : Tunis, Tunisie
 - Site : https://oussema-gassara.github.io/
-- GitHub : https://github.com/oussema-gassara
+- WhatsApp : +216 92 058 885 (https://wa.me/21692058885)
 - LinkedIn : https://www.linkedin.com/in/oussema-gassara-931952407/
+- GitHub : https://github.com/oussema-gassara
 
 ## Compétences
 
 - Full-stack : JavaScript, React, Vite, Node.js, Express, Flask, PHP, HTML, CSS, MySQL
-- Cloud et DevOps : Docker, Docker Compose, Ubuntu, VirtualBox, Nginx, Git
+- Cloud et DevOps : Docker, Docker Compose, Ubuntu, VirtualBox, Nginx, Git, fondamentaux des services cloud Microsoft Azure
 - Sécurité : JWT, bcrypt, contrôle d'accès par rôles (RBAC), SSH
 - Data, IA et IoT : Python, scikit-learn, Isolation Forest, régression linéaire, ESP32, Raspberry Pi, Arduino IDE (C++)
-- Notions : PostgreSQL, PL/SQL, CI/CD, Azure, AWS, réseaux Cisco
+- Notions : PostgreSQL, PL/SQL, CI/CD, AWS, réseaux Cisco
 
 ## Expérience
 
@@ -72,4 +73,4 @@
 
 ## English summary
 
-Oussema Gassara is a third-year software-engineering student at ISSAT Mateur, Tunisia, based in Tunis. He builds, secures and deploys web applications with React, Node.js, Express and MySQL, containerises them with Docker Compose on Ubuntu, and has worked on IoT monitoring with forecasting and anomaly detection in Python. He is looking for a final-year (PFE) internship from January to May 2027 in full-stack development, cloud and DevOps, or data and AI.
+Oussema Gassara is a third-year software-engineering student at ISSAT Mateur, based in Tunis, Tunisia. He builds, secures and deploys web applications with React, Node.js, Express and MySQL, containerises them with Docker Compose on Ubuntu, and has worked on IoT monitoring with forecasting and anomaly detection in Python. He is looking for a final-year (PFE) internship from January to May 2027 in full-stack development, cloud and DevOps, or data and AI. He can be reached on WhatsApp (+216 92 058 885) or LinkedIn.
