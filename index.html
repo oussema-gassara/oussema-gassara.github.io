@@ -19,8 +19,11 @@
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap">
-  <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="style.css">
+  <!-- Increase the number after "?v=" (here and on app.js at the bottom of this file)
+       every time base.css, style.css or app.js changes, so returning visitors
+       get the new files together with the new page instead of older cached ones. -->
+  <link rel="stylesheet" href="base.css?v=5">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -705,6 +708,6 @@
   <button class="dialog__x" type="button" data-close aria-label="Fermer" data-i18n-attr="aria-label:dlg.close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>

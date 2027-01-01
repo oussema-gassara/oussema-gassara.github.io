@@ -505,8 +505,23 @@
   var copyLabel = $('.copy__label');
   var copyValue = $('#copy-value');
   var copyHeading = $('#copy-label');
-  var copyText = CONTACT.email || CONTACT.linkedin;
   var copyTimer;
+
+  /* The footer label and the copy button always follow the address that is
+     actually shown on the page, so they can never disagree with it. */
+  function copyHref() {
+    return copyValue ? (copyValue.getAttribute('href') || '') : '';
+  }
+
+  function copyIsMail() {
+    return /^mailto:/i.test(copyHref());
+  }
+
+  function copyTarget() {
+    var href = copyHref();
+    if (copyIsMail()) return href.replace(/^mailto:/i, '').split('?')[0];
+    return href || (copyValue ? copyValue.textContent : '');
+  }
 
   function setupContact() {
     var digits = String(CONTACT.whatsapp || '').replace(/\D/g, '');
@@ -567,7 +582,7 @@
   if (copyBtn) {
     copyBtn.hidden = false;
     copyBtn.addEventListener('click', function () {
-      copyToClipboard(copyText).then(function () {
+      copyToClipboard(copyTarget()).then(function () {
         copyBtn.classList.add('is-done');
         copyLabel.textContent = UI[state.lang].copied;
       }, function () {
@@ -587,7 +602,7 @@
     if (navToggle) navToggle.setAttribute('aria-label', state.menuOpen ? UI[state.lang].menuClose : UI[state.lang].menuOpen);
     if (deckLabel) deckLabel.textContent = state.deckOpen ? UI[state.lang].showLess : UI[state.lang].showAll;
     if (copyLabel && copyBtn && !copyBtn.classList.contains('is-done')) copyLabel.textContent = UI[state.lang].copy;
-    if (copyHeading) copyHeading.textContent = CONTACT.email ? UI[state.lang].email : 'LinkedIn';
+    if (copyHeading) copyHeading.textContent = copyIsMail() ? UI[state.lang].email : 'LinkedIn';
   }
 
   /* ------------------------------------------------------------------------
