@@ -3,15 +3,16 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     Contact details. The WhatsApp, LinkedIn and GitHub links are also written
-     in index.html so they work without JavaScript; keep both in sync.
-     Leave email empty to keep the e-mail card off the page.
+     Contact details. The same e-mail, WhatsApp, LinkedIn and GitHub links are
+     written in index.html so they work without JavaScript; keep both in sync.
+     Leave email or whatsapp empty to take that card off the page (the footer
+     then shows the LinkedIn address instead of the e-mail).
      whatsapp: international number, digits only.
      ------------------------------------------------------------------------ */
   var CONTACT = {
     github: 'https://github.com/oussema-gassara',
     linkedin: 'https://www.linkedin.com/in/oussema-gassara-931952407/',
-    email: '',
+    email: 'ogassara1952@gmail.com',
     whatsapp: '21692058885'
   };
 
@@ -132,12 +133,13 @@
     'certs.az.issuer': 'DataCamp · exam preparation',
 
     'contact.title': 'Have an internship to offer?',
-    'contact.text': 'I am available for a final-year internship from January to May 2027. The easiest way to reach me is on WhatsApp or LinkedIn.',
+    'contact.text': 'I am available for a final-year internship from January to May 2027. Reach me by email, on WhatsApp or on LinkedIn.',
     'contact.place': 'Tunis, Tunisia',
     'contact.li.text': 'To talk about an internship offer or a project.',
     'contact.li.btn': 'Message me on LinkedIn',
     'contact.gh.text': 'To browse the code behind my projects.',
     'contact.gh.btn': 'Open GitHub',
+    'contact.mail.title': 'Email',
     'contact.mail.text': 'To send me an offer or a question.',
     'contact.mail.btn': 'Send an email',
     'contact.wa.text': 'For a quick chat.',
@@ -503,24 +505,32 @@
   var copyLabel = $('.copy__label');
   var copyValue = $('#copy-value');
   var copyHeading = $('#copy-label');
-  var copyText = CONTACT.linkedin;
+  var copyText = CONTACT.email || CONTACT.linkedin;
   var copyTimer;
 
   function setupContact() {
     var digits = String(CONTACT.whatsapp || '').replace(/\D/g, '');
-    if (CONTACT.email) {
-      var mailCard = $('[data-contact="email"]');
-      if (mailCard) {
-        mailCard.hidden = false;
+    var mailCard = $('[data-contact="email"]');
+    if (mailCard) {
+      mailCard.hidden = !CONTACT.email;
+      if (CONTACT.email) {
         $('[data-contact-link]', mailCard).setAttribute('href', 'mailto:' + CONTACT.email);
+        var mailValue = $('[data-contact-value]', mailCard);
+        if (mailValue) mailValue.textContent = CONTACT.email;
       }
-      if (copyValue) {
+    }
+    if (copyValue) {
+      if (CONTACT.email) {
         copyValue.textContent = CONTACT.email;
         copyValue.setAttribute('href', 'mailto:' + CONTACT.email);
         copyValue.removeAttribute('target');
         copyValue.removeAttribute('rel');
+      } else {
+        copyValue.textContent = CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+        copyValue.setAttribute('href', CONTACT.linkedin);
+        copyValue.setAttribute('target', '_blank');
+        copyValue.setAttribute('rel', 'noopener noreferrer');
       }
-      copyText = CONTACT.email;
     }
     var waCard = $('[data-contact="whatsapp"]');
     if (waCard) {

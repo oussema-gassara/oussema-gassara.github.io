@@ -5,6 +5,7 @@
 - Disponibilité : stage de fin d'études, de janvier à mai 2027
 - Adresse : Tunis, Tunisie
 - Site : https://oussema-gassara.github.io/
+- E-mail : ogassara1952@gmail.com
 - WhatsApp : +216 92 058 885 (https://wa.me/21692058885)
 - LinkedIn : https://www.linkedin.com/in/oussema-gassara-931952407/
 - GitHub : https://github.com/oussema-gassara
@@ -73,4 +74,4 @@
 
 ## English summary
 
-Oussema Gassara is a third-year software-engineering student at ISSAT Mateur, based in Tunis, Tunisia. He builds, secures and deploys web applications with React, Node.js, Express and MySQL, containerises them with Docker Compose on Ubuntu, and has worked on IoT monitoring with forecasting and anomaly detection in Python. He is looking for a final-year (PFE) internship from January to May 2027 in full-stack development, cloud and DevOps, or data and AI. He can be reached on WhatsApp (+216 92 058 885) or LinkedIn.
+Oussema Gassara is a third-year software-engineering student at ISSAT Mateur, based in Tunis, Tunisia. He builds, secures and deploys web applications with React, Node.js, Express and MySQL, containerises them with Docker Compose on Ubuntu, and has worked on IoT monitoring with forecasting and anomaly detection in Python. He is looking for a final-year (PFE) internship from January to May 2027 in full-stack development, cloud and DevOps, or data and AI. He can be reached by email (ogassara1952@gmail.com), on WhatsApp (+216 92 058 885) or on LinkedIn.

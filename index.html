@@ -519,7 +519,7 @@
       <div class="shell contact__inner">
         <p class="meta contact__eyebrow reveal">Contact</p>
         <h2 class="reveal" id="contact-title" data-i18n="contact.title">Un stage PFE à proposer&nbsp;?</h2>
-        <p class="contact__lead reveal" data-i18n="contact.text">Je suis disponible pour un stage de fin d’études de janvier à mai 2027. Le plus simple est de m’écrire sur WhatsApp ou sur LinkedIn.</p>
+        <p class="contact__lead reveal" data-i18n="contact.text">Je suis disponible pour un stage de fin d’études de janvier à mai 2027. <span class="nobr">Écrivez-moi</span> par <span class="nobr">e-mail</span>, sur WhatsApp ou sur LinkedIn.</p>
 
         <ul class="contact__cards">
           <li class="contact-card reveal" data-contact="whatsapp">
@@ -533,17 +533,28 @@
               <span data-i18n="contact.wa.btn">Écrire sur WhatsApp</span>
             </a>
           </li>
-          <li class="contact-card reveal" data-contact="linkedin" style="--d:80ms">
+          <li class="contact-card reveal" data-contact="email" style="--d:80ms">
+            <div>
+              <h3 data-i18n="contact.mail.title">E-mail</h3>
+              <p data-i18n="contact.mail.text">Pour m’envoyer une offre ou une question.</p>
+              <p class="contact-card__value" data-contact-value>ogassara1952@gmail.com</p>
+            </div>
+            <a class="btn btn--primary btn--sm" href="mailto:ogassara1952@gmail.com" data-contact-link>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span data-i18n="contact.mail.btn">Envoyer un e-mail</span>
+            </a>
+          </li>
+          <li class="contact-card reveal" data-contact="linkedin" style="--d:160ms">
             <div>
               <h3>LinkedIn</h3>
               <p data-i18n="contact.li.text">Pour discuter d’une offre de stage ou d’un projet.</p>
             </div>
-            <a class="btn btn--primary btn--sm" href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
               <span data-i18n="contact.li.btn">Écrire sur LinkedIn</span>
             </a>
           </li>
-          <li class="contact-card reveal" data-contact="github" style="--d:160ms">
+          <li class="contact-card reveal" data-contact="github" style="--d:240ms">
             <div>
               <h3>GitHub</h3>
               <p data-i18n="contact.gh.text">Pour parcourir le code de mes projets.</p>
@@ -551,16 +562,6 @@
             <a class="btn btn--ghost btn--sm" href="https://github.com/oussema-gassara" target="_blank" rel="noopener noreferrer">
               <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
               <span data-i18n="contact.gh.btn">Ouvrir GitHub</span>
-            </a>
-          </li>
-          <li class="contact-card" data-contact="email" hidden>
-            <div>
-              <h3>E-mail</h3>
-              <p data-i18n="contact.mail.text">Pour m’envoyer une offre ou une question.</p>
-            </div>
-            <a class="btn btn--ghost btn--sm" data-contact-link>
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-              <span data-i18n="contact.mail.btn">Envoyer un e-mail</span>
             </a>
           </li>
         </ul>
@@ -583,9 +584,9 @@
 
       <div class="footer__row">
         <div class="footer__block">
-          <h3 class="meta" id="copy-label">LinkedIn</h3>
+          <h3 class="meta" id="copy-label">E-mail</h3>
           <div class="copy">
-            <a class="copy__value" id="copy-value" href="https://www.linkedin.com/in/oussema-gassara-931952407/" target="_blank" rel="noopener noreferrer">linkedin.com/in/oussema-gassara-931952407</a>
+            <a class="copy__value" id="copy-value" href="mailto:ogassara1952@gmail.com">ogassara1952@gmail.com</a>
             <button class="copy__btn" type="button" id="copy-btn" hidden>
               <svg class="icon copy__icon-copy" aria-hidden="true"><use href="#i-copy"/></svg>
               <svg class="icon copy__icon-done" aria-hidden="true"><use href="#i-check"/></svg>

@@ -1906,6 +1906,10 @@ html:not(.js) .steps::after {
   letter-spacing: -0.02em;
 }
 
+.nobr {
+  white-space: nowrap;
+}
+
 .contact__lead {
   max-width: 52ch;
   margin: 1rem auto 0;
@@ -1957,6 +1961,7 @@ html:not(.js) .steps::after {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
 }
 
 .contact__place {
@@ -1977,20 +1982,6 @@ html:not(.js) .steps::after {
 @media (min-width: 640px) {
   .contact__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .contact-card:first-child {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 960px) {
-  .contact__cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .contact-card:first-child {
-    grid-column: auto;
   }
 }
 
